@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Asignaciones - LDS Tools</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/template.js"></script>
+</head>
+<body>
+    <header class="header">
+        <h1>Generador de Asignaciones</h1>
+        <p>Herramienta para la Iglesia de Jesucristo de los Santos de los Últimos Días</p>
+    </header>
+    
+    <main class="container">
+        <div class="editor-layout">
+            <div class="form-section">
+                <h2>Datos de la Asignación</h2>
+                <p class="subtitle">La vista previa a la derecha es simbólica para guiarte. La imagen final se descargará a tamaño completo.</p>
+                <form id="data-form">
+                    
+                    <div class="form-group">
+                        <label for="input-main-name">Familia(s) asignada(s)</label>
+                        <input type="text" id="input-main-name" class="form-control" value="Fam. Lopez">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-sub-name">Acompañante(s) o aclaración</label>
+                        <input type="text" id="input-sub-name" class="form-control" value="(Hna. Lopez)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-area">Área o Ubicación</label>
+                        <textarea id="input-area" class="form-control" rows="5">SALÓN SACRAMENTAL, SALÓN
+CULTURAL Y EXTERIORES
+(ALREDEDOR, LOZA DEPORTIVA
+Y RAMPA DE ENTRADA)</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-date">Fecha de limpieza</label>
+                        <input type="text" id="input-date" class="form-control" value="Sábado 06 de junio">
+                    </div>
+
+                    <details class="advanced-settings">
+                        <summary>Ajustes Exactos de Posición y Color (Avanzado)</summary>
+                        
+                        <fieldset class="setting-group">
+                            <legend>Familia(s)</legend>
+                            <div class="setting-grid">
+                                <div class="form-group-small"><label>Horiz. X (%)</label><input type="number" id="pos-x-main" value="3"></div>
+                                <div class="form-group-small"><label>Vertical Y (%)</label><input type="number" id="pos-y-main" value="9"></div>
+                                <div class="form-group-small"><label>Tamaño</label><input type="number" id="size-main" value="30"></div>
+                                <div class="form-group-small"><label>Color Letra</label><input type="color" id="color-main" value="#0000ff"></div>
+                                <div class="form-group-small"><label>Borrador</label><input type="color" id="bg-main" value="#a9a67d"></div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="setting-group">
+                            <legend>Acompañante(s)</legend>
+                            <div class="setting-grid">
+                                <div class="form-group-small"><label>Horiz. X (%)</label><input type="number" id="pos-x-sub" value="4"></div>
+                                <div class="form-group-small"><label>Vertical Y (%)</label><input type="number" id="pos-y-sub" value="13"></div>
+                                <div class="form-group-small"><label>Tamaño</label><input type="number" id="size-sub" value="27"></div>
+                                <div class="form-group-small"><label>Color Letra</label><input type="color" id="color-sub" value="#0000ff"></div>
+                                <div class="form-group-small"><label>Borrador</label><input type="color" id="bg-sub" value="#a9a67d"></div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="setting-group">
+                            <legend>Área / Ubicación</legend>
+                            <div class="setting-grid" style="grid-template-columns: repeat(6, 1fr);">
+                                <div class="form-group-small"><label>Horiz. X (%)</label><input type="number" id="pos-x-area" value="5"></div>
+                                <div class="form-group-small"><label>Vertical Y (%)</label><input type="number" id="pos-y-area" value="46"></div>
+                                <div class="form-group-small"><label>Tamaño</label><input type="number" id="size-area" value="39"></div>
+                                <div class="form-group-small"><label>Color Letra</label><input type="color" id="color-area" value="#000000"></div>
+                                <div class="form-group-small"><label>Borrador</label><input type="color" id="bg-area" value="#a9a67d"></div>
+                                <div class="form-group-small"><label>Resaltado</label><input type="color" id="hl-area" value="#ffff00"></div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="setting-group">
+                            <legend>Fecha</legend>
+                            <div class="setting-grid">
+                                <div class="form-group-small"><label>Horiz. X (%)</label><input type="number" id="pos-x-date" value="11"></div>
+                                <div class="form-group-small"><label>Vertical Y (%)</label><input type="number" id="pos-y-date" value="62"></div>
+                                <div class="form-group-small"><label>Tamaño</label><input type="number" id="size-date" value="37"></div>
+                                <div class="form-group-small"><label>Color Letra</label><input type="color" id="color-date" value="#ff0000"></div>
+                                <div class="form-group-small"><label>Borrador</label><input type="color" id="bg-date" value="#a9a67d"></div>
+                            </div>
+                        </fieldset>
+                    </details>
+                </form>
+            </div>
+
+            <div class="preview-section">
+                <h2>Vista Previa Reducida</h2>
+                <p class="help-text" style="text-align: center; margin-bottom: 10px;">Versión pequeña como referencia.</p>
+                
+                <div class="preview-wrapper" id="preview-wrapper">
+                    <div id="export-container" class="export-container">
+                        <img id="bg-img" alt="Plantilla" crossorigin="anonymous">
+                        
+                        <!-- Contenedor del borrador (div) y el texto real (span) -->
+                        <div id="text-main" class="overlay-text"><span></span></div>
+                        <div id="text-sub" class="overlay-text"><span></span></div>
+                        <div id="text-area" class="overlay-text"><span></span></div>
+                        <div id="text-date" class="overlay-text"><span></span></div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button type="button" class="btn btn-primary btn-block" id="btn-download">
+                        Generar y Descargar Imagen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
